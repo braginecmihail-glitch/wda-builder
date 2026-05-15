@@ -16,6 +16,16 @@ jobs:
         with:
           xcode-version: latest-stable
 
+      - name: Install certificate and profile
+        run: |
+          security create-keychain -p temp temp.keychain
+          security default-keychain -s temp.keychain
+          security unlock-keychain -p temp temp.keychain
+          security import 00008030-000150C61A02802E.p12 -k temp.keychain -P 1 -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k temp temp.keychain
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
+
       - name: Build WDA for device
         run: |
           xcodebuild build-for-testing \
@@ -25,7 +35,7 @@ jobs:
             -configuration Release \
             -derivedDataPath ./build \
             -allowProvisioningUpdates \
-            CODE_SIGNING_ALLOWED=NO
+            OTHER_CODE_SIGN_FLAGS="--keychain temp.keychain"
 
       - name: Create IPA
         run: |
