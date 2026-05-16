@@ -22,8 +22,8 @@ jobs:
           cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
           openssl rsa -in cert-with-key.pem -out key.pem -passin pass:1
           openssl x509 -in cert-with-key.pem -out cert-only.pem
-          cat cert-only.pem key.pem > combined.pem
-          security import combined.pem -A -t cert -f pem
+          security import cert-only.pem -A -t cert -f pem
+          security import key.pem -A -t priv -f pem
 
       - name: Build WDA for device
         run: |
