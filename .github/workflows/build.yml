@@ -20,7 +20,10 @@ jobs:
         run: |
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
           cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
-          security import cert-with-key.pem -A -t cert -f pem -P 1
+          openssl rsa -in cert-with-key.pem -out key.pem -passin pass:1
+          openssl x509 -in cert-with-key.pem -out cert-only.pem
+          cat cert-only.pem key.pem > combined.pem
+          security import combined.pem -A -t cert -f pem
 
       - name: Build WDA for device
         run: |
