@@ -16,6 +16,12 @@ jobs:
         with:
           xcode-version: latest-stable
 
+      - name: Install certificate and profile
+        run: |
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
+          security import cert.pem -A -t cert -f pem
+
       - name: Build WDA for device
         run: |
           xcodebuild build-for-testing \
@@ -24,10 +30,9 @@ jobs:
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath ./build \
-            -destination "generic/platform=iOS" \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" 
+            -allowProvisioningUpdates \
+            DEVELOPMENT_TEAM=6W9S44UXF2 \
+            CODE_SIGN_STYLE=Automatic
 
       - name: Create IPA
         run: |
