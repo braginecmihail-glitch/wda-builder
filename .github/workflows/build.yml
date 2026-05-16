@@ -20,7 +20,8 @@ jobs:
         run: |
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
           cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
-          security import 00008030-000150C61A02802E.p12 -P 1 -A -t cert -f pkcs12
+          openssl pkcs12 -in 00008030-000150C61A02802E.p12 -out cert.pem -passin pass:1 -passout pass:1 -legacy
+          security import cert.pem -A -t cert -f pem
 
       - name: Build WDA for device
         run: |
@@ -30,9 +31,7 @@ jobs:
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath ./build \
-            -allowProvisioningUpdates \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY=iPhone Developer
+            -allowProvisioningUpdates
 
       - name: Create IPA
         run: |
