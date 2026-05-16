@@ -16,6 +16,10 @@ jobs:
         with:
           xcode-version: latest-stable
 
+      - name: Fix bundleid
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier app.snowleopard9698.strawberry6637" WebDriverAgentRunner/Info.plist
+
       - name: Copy profile
         run: |
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
