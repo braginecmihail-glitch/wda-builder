@@ -16,9 +16,11 @@ jobs:
         with:
           xcode-version: latest-stable
 
-      - name: Fix bundleid
+      - name: Fix bundleid everywhere
         run: |
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier app.snowleopard9698.strawberry6637" WebDriverAgentRunner/Info.plist
+          sed -i '' 's/com\.facebook\.WebDriverAgentRunner\.xctrunner/app.snowleopard9698.strawberry6637/g' WebDriverAgent.xcodeproj/project.pbxproj
+          grep -r "com.facebook" WebDriverAgentRunner/ WebDriverAgent.xcodeproj/ || true
 
       - name: Copy profile
         run: |
