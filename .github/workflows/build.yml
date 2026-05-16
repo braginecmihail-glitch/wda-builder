@@ -16,11 +16,6 @@ jobs:
         with:
           xcode-version: latest-stable
 
-      - name: Copy profile
-        run: |
-          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-          cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
-
       - name: Build WDA for device
         run: |
           xcodebuild build-for-testing \
@@ -29,12 +24,10 @@ jobs:
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath ./build \
-            -allowProvisioningUpdates \
-            DEVELOPMENT_TEAM=6W9S44UXF2 \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="iPhone Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="00008030-000150C61A02802E" \
-            PRODUCT_BUNDLE_IDENTIFIER=app.snowleopard9698.strawberry6637
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" 
 
       - name: Create IPA
         run: |
