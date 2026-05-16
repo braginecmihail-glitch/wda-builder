@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
           cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
-          openssl pkcs12 -in 00008030-000150C61A02802E.p12 -out cert.pem -passin pass:1 -passout pass:1
+          openssl pkcs12 -in 00008030-000150C61A02802E.p12 -out cert.pem -passin pass: -passout pass:1 -nokeys
           security import cert.pem -A -t cert -f pem
 
       - name: Build WDA for device
