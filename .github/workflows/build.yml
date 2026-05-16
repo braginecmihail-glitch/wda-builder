@@ -30,6 +30,7 @@ jobs:
             -configuration Release \
             -derivedDataPath ./build \
             -allowProvisioningUpdates \
+            DEVELOPMENT_TEAM=6W9S44UXF2 \
             CODE_SIGN_STYLE=Automatic
 
       - name: Create IPA
