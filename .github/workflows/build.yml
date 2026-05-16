@@ -18,9 +18,9 @@ jobs:
           mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
           cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
           openssl rsa -in cert-with-key.pem -out key.pem -passin pass:1
-          openssl x509 -in cert-with-key.pem -out cert-only.pem
-          echo "--- Importing cert ---"
-          security import cert-only.pem -A -t cert -f pem
+          openssl x509 -in cert-with-key.pem -out cert.der -outform DER
+          echo "--- Importing cert (DER) ---"
+          security import cert.der -A -t cert -f raw
           echo "--- Importing key ---"
           security import key.pem -A -t priv -f pem
 
