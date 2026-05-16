@@ -22,7 +22,8 @@ jobs:
             -destination "generic/platform=iOS" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS=WebDriverAgentRunner/WebDriverAgentRunner.entitlements
       - name: Create IPA
         run: |
           cd ./build/Build/Products/Release-iphoneos
