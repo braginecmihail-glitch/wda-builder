@@ -8,23 +8,9 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
-
-      - name: Install certificate and profile
-        run: |
-          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
-          cp 00008030-000150C61A02802E.mobileprovision ~/Library/MobileDevice/Provisioning\ Profiles/
-          openssl rsa -in cert-with-key.pem -out key.pem -passin pass:1
-          openssl x509 -in cert-with-key.pem -out cert-only.pem
-          security create-keychain -p temp temp.keychain
-          security unlock-keychain -p temp temp.keychain
-          security import cert-only.pem -k temp.keychain -A -t cert -f pem
-          security import key.pem -k temp.keychain -A -t priv -f pem
-          security list-keychains -d user -s temp.keychain
-
       - name: Build WDA for device
         run: |
           xcodebuild build-for-testing \
@@ -33,17 +19,16 @@ jobs:
             -sdk iphoneos \
             -configuration Release \
             -derivedDataPath ./build \
-            -allowProvisioningUpdates \
-            DEVELOPMENT_TEAM=6W9S44UXF2 \
-            CODE_SIGN_STYLE=Automatic
-
+            -destination "generic/platform=iOS" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
       - name: Create IPA
         run: |
           cd ./build/Build/Products/Release-iphoneos
           mkdir Payload
           mv *.app Payload
           zip -r WDA.ipa Payload
-
       - uses: actions/upload-artifact@v4
         with:
           name: WebDriverAgent-IPA
